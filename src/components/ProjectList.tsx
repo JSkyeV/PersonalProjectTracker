@@ -14,15 +14,17 @@ export default function ProjectList() {
   useEffect(() => {
     // Fetch JSON and parse it into ProjectListItems
     const data: ProjectListItem[] = mockData;
-    if (data) {
-      setProjectList(data);
-    } else {
-      console.error("Data was unavailable.");
-      setIsError(true);
-    }
+    setTimeout(() => {
+      if (data) {
+        setProjectList(data);
+      } else {
+        console.error("Data was unavailable.");
+        setIsError(true);
+      }
 
-    // Turn off fetching flag
-    setIsFetching(false);
+      // Turn off fetching flag
+      setIsFetching(false);
+    }, 5000);
   }, []);
 
   // Add new project to list
